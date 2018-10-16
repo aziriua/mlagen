@@ -9,7 +9,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8b23992c8eb17439887f5e944bf04a40, type: 3}
-  m_Name: CrawlerLearning
+  m_Name: CrawlerStaticLearning
   m_EditorClassIdentifier: 
   brainParameters:
     vectorObservationSize: 129
@@ -38,4 +38,4 @@ MonoBehaviour:
     - 
     - 
     vectorActionSpaceType: 1
-  model: {fileID: 11400000, guid: 53e120451227e4815baf84f1d3cf607e, type: 3}
+  model: {fileID: 0}
