@@ -1,8 +1,8 @@
 fileFormatVersion: 2
-guid: d75254c9e8cb8402d98eede161c74a60
+guid: 48304968c270e4e998199f64b2a18b4e
 ScriptedImporter:
   fileIDToRecycleName:
-    11400000: Assets/ML-Agents/Examples/Walker/Demos/ExpertWalker.demo
+    11400000: Assets/ExpertWalkerDyn.demo
   externalObjects: {}
   userData: ' (Unity.MLAgents.Demonstrations.DemonstrationSummary)'
   assetBundleName: 
