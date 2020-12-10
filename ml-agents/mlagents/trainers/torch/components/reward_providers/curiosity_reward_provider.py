@@ -13,6 +13,7 @@ from mlagents.trainers.torch.utils import ModelUtils
 from mlagents.trainers.torch.networks import NetworkBody
 from mlagents.trainers.torch.layers import LinearEncoder, linear_layer
 from mlagents.trainers.settings import NetworkSettings, EncoderType
+from mlagents.trainers.trajectory import ObsUtil
 
 
 class CuriosityRewardProvider(BaseRewardProvider):
@@ -91,38 +92,24 @@ class CuriosityNetwork(torch.nn.Module):
         """
         Extracts the current state embedding from a mini_batch.
         """
-        n_vis = len(self._state_encoder.visual_processors)
-        hidden, _ = self._state_encoder.forward(
-            vec_inputs=[
-                ModelUtils.list_to_tensor(mini_batch["vector_obs"], dtype=torch.float)
-            ],
-            vis_inputs=[
-                ModelUtils.list_to_tensor(
-                    mini_batch["visual_obs%d" % i], dtype=torch.float
-                )
-                for i in range(n_vis)
-            ],
-        )
+        n_obs = len(self._state_encoder.encoders)
+        obs = ObsUtil.from_buffer(mini_batch, n_obs)
+        # Convert to tensors
+        obs = [ModelUtils.list_to_tensor(obs) for obs in obs]
+
+        hidden, _ = self._state_encoder.forward(obs)
         return hidden
 
     def get_next_state(self, mini_batch: AgentBuffer) -> torch.Tensor:
         """
         Extracts the next state embedding from a mini_batch.
         """
-        n_vis = len(self._state_encoder.visual_processors)
-        hidden, _ = self._state_encoder.forward(
-            vec_inputs=[
-                ModelUtils.list_to_tensor(
-                    mini_batch["next_vector_in"], dtype=torch.float
-                )
-            ],
-            vis_inputs=[
-                ModelUtils.list_to_tensor(
-                    mini_batch["next_visual_obs%d" % i], dtype=torch.float
-                )
-                for i in range(n_vis)
-            ],
-        )
+        n_obs = len(self._state_encoder.encoders)
+        obs = ObsUtil.from_buffer_next(mini_batch, n_obs)
+        # Convert to tensors
+        obs = [ModelUtils.list_to_tensor(obs) for obs in obs]
+
+        hidden, _ = self._state_encoder.forward(obs)
         return hidden
 
     def predict_action(self, mini_batch: AgentBuffer) -> torch.Tensor:
